@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ofertas do Dia | Meli</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM MERCADO LIVRE --- */
+        :root {
+            --meli-yellow: #ffe600;
+            --meli-blue: #2d3277;
+            --meli-green: #00a650;
+            --bg-gray: #ebebeb;
+            --white: #ffffff;
+            --text-black: #333333;
+            --text-gray: #666666;
+            --shadow-card: 0 1px 2px 0 rgba(0,0,0,.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { background-color: var(--bg-gray); color: var(--text-black); padding-bottom: 40px; }
+
+        /* HEADER */
+        header {
+            background-color: var(--meli-yellow); position: sticky; top: 0; z-index: 1000;
+            padding: 8px 0 12px 0; box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+        .header-row { display: flex; align-items: center; gap: 10px; }
+        .logo-text { font-weight: 800; font-size: 1.4rem; color: var(--meli-blue); letter-spacing: -1px; margin-right: 5px; }
+        
+        .search-box {
+            flex: 1; background: var(--white); border-radius: 4px; height: 38px;
+            display: flex; align-items: center; padding: 0 10px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+        }
+        .search-box input { border: none; outline: none; flex: 1; font-size: 0.95rem; color: var(--text-black); margin-left: 8px; }
+        .search-box i { color: #999; font-size: 1.1rem; padding-left: 5px; border-left: 1px solid #eee; }
+        
+        .address-bar {
+            display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-black);
+            opacity: 0.8; padding: 8px 10px 0 10px; white-space: nowrap;
+        }
+
+        /* CATEGORIAS */
+        .cat-scroll {
+            display: flex; gap: 10px; overflow-x: auto; padding: 15px 10px; scrollbar-width: none;
+            background: linear-gradient(180deg, var(--meli-yellow) 50%, var(--bg-gray) 50%);
+        }
+        .cat-item {
+            background: var(--white); padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; 
+            color: var(--meli-blue); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.1); cursor: pointer; white-space: nowrap;
+        }
+        .cat-item.active { background: var(--meli-blue); color: var(--white); }
+
+        /* BANNER & QUIZ */
+        .banner-area { margin: 0 10px 20px 10px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .banner-img { width: 100%; display: block; aspect-ratio: 3/1; object-fit: cover; }
+
+        .quiz-card {
+            background: linear-gradient(90deg, #a90f90 0%, #0c1a51 100%);
+            margin: 0 10px 20px 10px; border-radius: 6px; padding: 15px;
+            display: flex; align-items: center; justify-content: space-between;
+            color: white; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .quiz-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+        .quiz-info p { font-size: 0.8rem; opacity: 0.9; }
+        .quiz-btn { background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+
+        /* GRID */
+        .section-title { font-size: 1.2rem; color: #666; margin: 0 10px 15px 10px; display: flex; align-items: center; gap: 8px; }
+        .section-title span { font-weight: 700; color: var(--text-black); }
+
+        .grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #ddd;
+            margin: 0 10px; border-radius: 4px; overflow: hidden;
+        }
+        @media(min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 15px; background: transparent; } }
+
+        .card {
+            background: var(--white); cursor: pointer; position: relative; display: flex; flex-direction: column;
+            @media(min-width: 768px) { border-radius: 8px; box-shadow: var(--shadow-card); }
+        }
+        .card-img-box {
+            width: 100%; aspect-ratio: 1/1; position: relative; border-bottom: 1px solid #f0f0f0;
+            display: flex; align-items: center; justify-content: center; padding: 10px;
+        }
+        .card-img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .card-body { padding: 12px 10px; display: flex; flex-direction: column; flex: 1; }
+        .card-title {
+            font-size: 0.85rem; color: var(--text-black); line-height: 1.3;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.6em; margin-bottom: 8px;
+        }
+        .price-old { font-size: 0.75rem; color: #ccc; text-decoration: line-through; margin-bottom: 2px; }
+        .price-val { font-size: 1.4rem; font-weight: 400; color: var(--text-black); }
+        .discount { font-size: 0.8rem; color: var(--meli-green); font-weight: 500; margin-left: 8px; }
+        .installments { font-size: 0.75rem; color: var(--text-black); margin-bottom: 8px; }
+        .installments span { color: var(--meli-green); font-weight: 500; }
+        .shipping { font-size: 0.75rem; color: var(--meli-green); font-weight: 700; }
+
+        /* BOTÃO CHATBOT FLUTUANTE */
+        .chatbot-float {
+            position: fixed; bottom: 20px; right: 20px; background: var(--meli-blue); color: white;
+            width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 2000; cursor: pointer; transition: 0.3s;
+        }
+        .chatbot-float:hover { transform: scale(1.1); }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+            z-index: 3000; display: none; align-items: flex-end;
+        }
+        @media(min-width: 768px) { .modal-overlay { align-items: center; justify-content: center; } }
+        .modal-content {
+            background: var(--white); width: 100%; max-width: 500px;
+            border-top-left-radius: 16px; border-top-right-radius: 16px;
+            padding: 20px; animation: slideUp 0.3s; position: relative;
+        }
+        @media(min-width: 768px) { .modal-content { border-radius: 6px; padding: 30px; } }
+        @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+        
+        .btn-buy-meli {
+            display: block; width: 100%; background: #3483fa; color: white; padding: 14px;
+            text-align: center; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 20px;
+        }
+        .close-btn { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; color: #999; cursor: pointer; }
+        #loading { text-align: center; padding: 40px; color: var(--meli-blue); display: none; }
+
+        /* ESTILOS DO CHATBOT */
+        .chat-option {
+            padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; font-weight: 500; color: #333;
+            display: flex; justify-content: space-between;
+        }
+        .chat-option:hover { background: #f9f9f9; color: var(--meli-blue); }
+        .chat-answer { background: #f0f8ff; padding: 15px; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-row">
+                <div class="logo-text">Meli<span style="font-weight:300">Promo</span></div>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar produtos, marcas e muito mais...">
+                </div>
+            </div>
+            <div class="address-bar">
+                <i class="ph ph-map-pin"></i> Enviar para <strong>Todo o Brasil</strong>
+            </div>
+        </div>
+    </header>
+
+    <div class="cat-scroll" id="cat-list"></div>
+
+    <div class="container">
+        <div class="banner-area">
+            <img src="IMG/banner.png" class="banner-img">
+        </div>
+
+        <div class="quiz-card" onclick="abrirQuiz()">
+            <div class="quiz-info"><h3>Achadinhos+</h3><p>Encontre o produto ideal com frete grátis.</p></div>
+            <div class="quiz-btn">COMEÇAR</div>
+        </div>
+
+        <div class="section-title">Ofertas do dia <span>imperdíveis</span></div>
+
+        <div id="loading"><i class="ph ph-spinner" style="animation:spin 1s infinite; font-size: 2rem;"></i><br>Carregando ofertas...</div>
+        <style>@keyframes spin{100%{transform:rotate(360deg)}}</style>
+
+        <div class="grid" id="grid"></div>
+
+        <div id="no-results" style="display:none; text-align:center; padding:50px; color:#666;">
+            <p>Nenhum produto encontrado.</p>
+            <u onclick="resetFiltros()" style="cursor:pointer; color:var(--meli-blue)">Ver tudo</u>
+        </div>
+    </div>
+
+    <div class="chatbot-float" onclick="abrirChat()">
+        <i class="ph-fill ph-chat-dots"></i>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content" id="modal-inner"></div>
+    </div>
+
+    <script>
+        // ============================================
+        // 1. LINK DA PLANILHA
+        // ============================================
+        const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSshkX4ry8fdPRBghaKzShhTnfNjAbUMbZiN0cGp8v0nHlf-UmhwYf0DQaLvQigV3SHHDccMydBAiD6/pub?output=csv";
+
+        let produtos = [];
+
+        // ============================================
+        // 2. SISTEMA
+        // ============================================
+        const grid = document.getElementById('grid');
+        const catList = document.getElementById('cat-list');
+        const loading = document.getElementById('loading');
+        const noResults = document.getElementById('no-results');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalInner = document.getElementById('modal-inner');
+
+        async function carregarPlanilha() {
+            loading.style.display = 'block';
+            grid.innerHTML = "";
+            try {
+                const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(SHEET_URL)}`);
+                if (res.ok) {
+                    const text = await res.text();
+                    const rows = text.split('\n').slice(1);
+                    const novos = [];
+
+                    rows.forEach((row) => {
+                        const regex = /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
+                        const cols = row.split(regex);
+                        if(cols.length >= 7) {
+                            const clean = (s) => s ? s.replace(/^"|"$/g, '').trim() : '';
+                            novos.push({
+                                id: clean(cols[0]),
+                                nome: clean(cols[1]),
+                                cat: clean(cols[2]),
+                                preco: parseFloat(clean(cols[3]).replace(',', '.')),
+                                old: parseFloat(clean(cols[4]).replace(',', '.')),
+                                img: clean(cols[5]),
+                                link: clean(cols[6])
+                            });
+                        }
+                    });
+                    if(novos.length > 0) produtos = novos;
+                }
+            } catch (e) {
+                console.log("Usando backup:", e);
+                produtos = [{ id: "101", nome: "Produto Exemplo", cat: "Geral", preco: 99.90, old: 150.00, img: "https://via.placeholder.com/300", link: "#" }];
+            } finally {
+                loading.style.display = 'none';
+                render(produtos);
+                renderCats();
+            }
+        }
+
+        function render(lista) {
+            grid.innerHTML = "";
+            if(!lista || lista.length === 0) { noResults.style.display='block'; return; }
+            noResults.style.display = 'none';
+
+            lista.forEach(p => {
+                let price = "0", cents = "00", old = "", discount = 0;
+                if(!isNaN(p.preco)) {
+                    const parts = p.preco.toFixed(2).split('.');
+                    price = parseInt(parts[0]).toLocaleString('pt-BR');
+                    cents = parts[1];
+                    if(p.old > p.preco) {
+                        old = p.old.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+                        discount = Math.round(((p.old - p.preco)/p.old)*100);
+                    }
+                }
+
+                grid.innerHTML += `
+                <div class="card" onclick="abrirModalProduto('${p.id}')">
+                    <div class="card-img-box">
+                        <img src="${p.img}" class="card-img" loading="lazy" onerror="this.src='https://via.placeholder.com/200'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${p.nome}</div>
+                        ${old ? `<div class="price-old">R$ ${old}</div>` : ''}
+                        <div style="display:flex; align-items:center; gap:5px; margin-bottom:4px;">
+                            <div class="price-val">R$ ${price}<span style="font-size:0.8rem; position:relative; top:-5px;">${cents}</span></div>
+                            ${discount > 0 ? `<div class="discount">${discount}% OFF</div>` : ''}
+                        </div>
+                        <div class="installments">em <span>10x R$ ${(p.preco/10).toFixed(2).replace('.',',')} sem juros</span></div>
+                        <div class="shipping">Chega grátis <span style="font-weight:900; font-style:italic;">amanhã</span></div>
+                    </div>
+                </div>`;
+            });
+        }
+
+        function renderCats() {
+            const cats = [...new Set(produtos.map(p => p.cat).filter(Boolean))];
+            let html = `<div class="cat-item active" onclick="filtrar('todos', this)">Tudo</div>`;
+            cats.forEach(c => html += `<div class="cat-item" onclick="filtrar('${c}', this)">${c}</div>`);
+            catList.innerHTML = html;
+        }
+
+        function filtrar(cat, el) {
+            document.querySelectorAll('.cat-item').forEach(b => b.classList.remove('active'));
+            if(el) el.classList.add('active');
+            if(cat === 'todos') render(produtos);
+            else render(produtos.filter(p => p.cat === cat));
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            const val = e.target.value.toLowerCase();
+            render(produtos.filter(p => (p.nome.toLowerCase().includes(val))));
+        });
+
+        function resetFiltros() {
+            document.getElementById('searchInput').value = "";
+            filtrar('todos', document.querySelector('.cat-item'));
+        }
+
+        // === CHATBOT & MODAIS ===
+        function abrirModalProduto(id) {
+            const p = produtos.find(x => x.id === id);
+            const price = p.preco.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+            modalInner.innerHTML = `
+                <div class="close-btn" onclick="fecharModal()">&times;</div>
+                <div style="text-align:center; margin-bottom:15px;"><img src="${p.img}" style="height:200px; object-fit:contain;"></div>
+                <div style="font-size:1.1rem; font-weight:500; margin-bottom:10px;">${p.nome}</div>
+                <div style="font-size:2rem; font-weight:300; color:#333;">${price}</div>
+                <div style="font-size:0.9rem; color:#00a650; margin-bottom:20px;">em 10x sem juros</div>
+                <a href="${p.link}" target="_blank" class="btn-buy-meli">Comprar agora</a>`;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function abrirChat() {
+            modalInner.innerHTML = `
+                <div class="close-btn" onclick="fecharModal()">&times;</div>
+                <h3 style="margin-bottom:20px;">Central de Ajuda</h3>
+                <div class="chat-option" onclick="mostrarResposta('afiliacao')">Sobre a Loja <i class="ph-bold ph-caret-right"></i></div>
+                <div class="chat-option" onclick="mostrarResposta('zap')">Contato WhatsApp <i class="ph-bold ph-caret-right"></i></div>
+                <div class="chat-option" onclick="mostrarResposta('insta')">Nosso Instagram <i class="ph-bold ph-caret-right"></i></div>
+                <div class="chat-option" onclick="mostrarResposta('seguranca')">É seguro comprar? <i class="ph-bold ph-caret-right"></i></div>
+                <div id="chat-answer-box" style="margin-top:15px;"></div>
+            `;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function mostrarResposta(tipo) {
+            let texto = "";
+            if(tipo === 'afiliacao') texto = "Somos uma loja de ofertas parceira oficial. Todos os produtos são vendidos e entregues diretamente pelo Mercado Livre/Shopee.";
+            if(tipo === 'zap') texto = "Nosso atendimento via WhatsApp é de Seg a Sex, das 9h às 18h. <br><strong>(XX) 9XXXX-XXXX</strong> (Clique para copiar)";
+            if(tipo === 'insta') texto = "Siga nosso perfil de achadinhos: <strong>@seu_perfil_aqui</strong>";
+            if(tipo === 'seguranca') texto = "Sim! Toda a transação é feita dentro da plataforma oficial. Nós apenas selecionamos as melhores ofertas para você.";
+            
+            document.getElementById('chat-answer-box').innerHTML = `<div class="chat-answer">${texto}</div>`;
+        }
+
+        function abrirQuiz() {
+            const cats = [...new Set(produtos.map(p => p.cat).filter(Boolean))];
+            let html = `<div class="close-btn" onclick="fecharModal()">&times;</div><h3 style="margin-bottom:15px;">O que você procura?</h3>`;
+            cats.forEach(c => { html += `<div style="padding:15px; border-bottom:1px solid #eee; cursor:pointer;" onclick="filtrar('${c}'); fecharModal();">${c} <i class="ph-bold ph-caret-right" style="float:right; color:#ccc;"></i></div>`; });
+            modalInner.innerHTML = html;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function fecharModal() { modalOverlay.style.display = 'none'; }
+        modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) fecharModal(); });
+
+        window.onload = () => { carregarPlanilha(); }
+    </script>
+</body>
+</html>
